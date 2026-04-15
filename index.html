@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .error {
+            color: red;
+            font-size: 12px;
+            margin: 5px 0;
+        }
+        .ok {
+            color: green;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Регистрация</h2>
+        <form id="form">
+            <input type="text" id="login" placeholder="Логин">
+            <div class="error" id="loginErr"></div>
+
+            <input type="password" id="pass" placeholder="Пароль">
+            <div class="error" id="passErr"></div>
+
+            <input type="password" id="pass2" placeholder="Повтор пароля">
+            <div class="error" id="pass2Err"></div>
+
+            <button type="submit">Войти</button>
+        </form>
+        <div id="message" class="ok"></div>
+    </div>
+
+    <script>
+        let login = document.getElementById('login');
+        let pass = document.getElementById('pass');
+        let pass2 = document.getElementById('pass2');
+        let loginErr = document.getElementById('loginErr');
+        let passErr = document.getElementById('passErr');
+        let pass2Err = document.getElementById('pass2Err');
+        let message = document.getElementById('message');
+        let form = document.getElementById('form');
+
+        form.onsubmit = function(e) {
+            e.preventDefault();
+            
+            let isValid = true;
+            
+            loginErr.textContent = '';
+            passErr.textContent = '';
+            pass2Err.textContent = '';
+            message.textContent = '';
+            
+            let loginVal = login.value.trim();
+            if (loginVal === '') {
+                loginErr.textContent = 'Введите логин';
+                isValid = false;
+            }
+            
+            let passVal = pass.value;
+            if (passVal === '') {
+                passErr.textContent = 'Введите пароль';
+                isValid = false;
+            } else if (passVal.length < 8) {
+                passErr.textContent = 'Пароль должен быть не менее 8 символов';
+                isValid = false;
+            }
+            
+            let pass2Val = pass2.value;
+            if (pass2Val === '') {
+                pass2Err.textContent = 'Повторите пароль';
+                isValid = false;
+            } else if (passVal !== pass2Val) {
+                pass2Err.textContent = 'Пароли не совпадают';
+                isValid = false;
+            }
+            
+            if (isValid) {
+                message.textContent = 'Успешно! Вы зарегистрированы.';
+                form.reset();
+            }
+        }
+    </script>
+</body>
+</html>
